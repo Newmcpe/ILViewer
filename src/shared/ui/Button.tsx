@@ -13,7 +13,7 @@ export const Button: Component<ButtonProps> = (props) => {
   const variant = props.variant ?? "primary";
 
   const base =
-    "inline-flex items-center justify-center rounded px-4 h-10 text-sm font-medium transition-colors focus:outline-none";
+    "cursor-pointer inline-flex items-center justify-center rounded px-4 h-10 text-sm font-medium transition-colors focus:outline-none";
 
   const view =
     variant === "secondary"

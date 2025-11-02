@@ -1,9 +1,10 @@
 import { ChevronLeft, ExternalLink, MessageSquare, MoreHorizontal, Trash2, Undo2 } from "lucide-solid";
-import { createMemo } from "solid-js";
+import { createMemo, createSignal } from "solid-js";
 
 import { ActionButton, BottomActionBar } from "@shared/ui";
 
 import styles from "./DiffPage.module.scss";
+import RollbackWithCommentDialog, { type RollbackDialogPayload } from "./RollbackWithCommentDialog";
 
 type DiffPageProps = {
   tableContent?: string;
@@ -30,6 +31,12 @@ export default function DiffPage(props: DiffPageProps) {
     return defaultContent;
   });
 
+  const [isRollbackDialogOpen, setRollbackDialogOpen] = createSignal(false);
+
+  const handleRollbackDialogSubmit = (payload: RollbackDialogPayload) => {
+    console.log("Откат с комментарием", payload);
+  };
+
   const handlePreviousDiff = () => {
     console.log("Предыдущий дифф");
   };
@@ -39,7 +46,7 @@ export default function DiffPage(props: DiffPageProps) {
   };
 
   const handleRollbackWithComment = () => {
-    console.log("Откат с комментарием");
+    setRollbackDialogOpen(true);
   };
 
   const handleKBUPanel = () => {
@@ -78,7 +85,11 @@ export default function DiffPage(props: DiffPageProps) {
         <ActionButton onClick={handleOpenInBrowser} tooltip="Открыть дифф в браузере" icon={ExternalLink} />
         <ActionButton onClick={handleMoreOptions} tooltip="Другое" icon={MoreHorizontal} />
       </BottomActionBar>
+      <RollbackWithCommentDialog
+        open={isRollbackDialogOpen()}
+        onOpenChange={(open) => { setRollbackDialogOpen(open); }}
+        onSubmit={handleRollbackDialogSubmit}
+      />
     </div>
   );
 }
-

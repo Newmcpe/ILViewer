@@ -1,5 +1,5 @@
 import { ActionHeader } from "@widgets/action-header";
-import { Presets } from "@widgets/presets";
+import { EditsStream } from "@widgets/edits-stream";
 import { Sidebar } from "@widgets/sidebar";
 import { StatusBar } from "@widgets/status-bar";
 
@@ -13,7 +13,7 @@ export const MainLayout: Component<ParentProps> = (props) => {
 
         <section class="bg-surface col-2 row-1 flex flex-col min-h-0">
           <ActionHeader title="Default" />
-          <Presets />
+          <EditsStream />
           <div class="flex-1 overflow-hidden" />
         </section>
 

@@ -1,4 +1,5 @@
 import type { Component } from "solid-js";
+import { Input } from "@shared/ui";
 
 type WelcomeProps = {
   user?: string;
@@ -16,14 +17,14 @@ export const Welcome: Component<WelcomeProps> = (props) => {
 
         <div class="welcome-box max-w-[788px]">
           <form class="flex my-4" role="search">
-            <input
+            <Input
               type="text"
               placeholder="Поиск пользователя"
               aria-label="Поиск пользователя"
-              class="flex-1 mr-4 i-input__secondary secondary-placeholder"
+              class="flex-1 mr-4"
               autocomplete="off"
             />
-            <button type="submit" class="h-10 px-4 rounded bg-brand-accent text-white hover:bg-brand-accent-hover">
+            <button type="submit" class="cursor-pointer h-10 px-4 rounded bg-brand-accent text-white hover:bg-brand-accent-hover">
               Найти
             </button>
           </form>

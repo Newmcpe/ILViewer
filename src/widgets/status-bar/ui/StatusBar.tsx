@@ -88,7 +88,7 @@ export const StatusBar: Component = () => {
         </div>
       </div>
 
-      <button type="button" class="ml-auto px-2 h-full flex items-center text-white/80 hover:text-white" onClick={() => { setTimeFormat(timeFormat() === "long" ? "short" : "long"); updateTime(); }}>
+      <button type="button" class="cursor-pointer ml-auto px-2 h-full flex items-center text-white/80 hover:text-white" onClick={() => { setTimeFormat(timeFormat() === "long" ? "short" : "long"); updateTime(); }}>
         {timeLabel() || "Time"}
       </button>
     </footer>

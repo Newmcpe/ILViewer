@@ -1,7 +1,6 @@
+import { getSidebarItems } from "@widgets/sidebar";
 import { For } from "solid-js";
 import { Dynamic } from "solid-js/web";
-
-import { getSidebarItems } from "../model/sidebarItems";
 
 import type { Component } from "solid-js";
 

@@ -12,14 +12,14 @@ export type ActionButtonProps = {
 
 export default function ActionButton(props: ActionButtonProps) {
   return (
-    <Tooltip.Root openDelay={300} closeDelay={100}>
+    <Tooltip.Root openDelay={300} closeDelay={100} positioning={{ placement: "top" }}>
       <Tooltip.Trigger
         asChild={(triggerProps) => (
           <button
             {...triggerProps()}
             onClick={props.onClick}
             disabled={props.disabled}
-            class={`p-2 hover:bg-btn-hover rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${props.class || ""}`}
+            class={`cursor-pointer p-2 hover:bg-btn-hover rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${props.class || ""}`}
           >
             <props.icon class="w-6 h-6" />
           </button>
